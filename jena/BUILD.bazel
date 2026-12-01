@@ -42,6 +42,8 @@ bzl_library(
         ":dataset",
         ":rules",
         ":reasoner",
+        ":dataset_library",
+        ":schemagen",
     ],
 )
 
@@ -69,6 +71,22 @@ bzl_library(
 bzl_library(name = "rules", srcs = ["rules.bzl"], deps = [":providers"])
 
 bzl_library(name = "reasoner", srcs = ["reasoner.bzl"], deps = [":providers"])
+
+bzl_library(
+    name = "dataset_library",
+    srcs = ["dataset_library.bzl"],
+    deps = ["@rules_java//java:rules"],
+)
+
+bzl_library(
+    name = "schemagen",
+    srcs = ["schemagen.bzl"],
+    deps = [
+        ":providers",
+        "@rules_java//java:rules",
+        "@rules_rdf//rdf:providers",
+    ],
+)
 
 # ---- Toolchain registrations ------------------------------------------------
 # One per rules_rdf toolchain type. Consumers pulling in rules_jena
