@@ -17,7 +17,7 @@ Built-in profiles map onto Jena's
 | `owl-micro` | `ReasonerRegistry.getOWLMicroReasoner()` |
 | `custom` | `GenericRuleReasoner` with the given `rule_set`. |
 
-The Aion production `kg_reasoner` uses `owl-micro` plus
+The Gnomon production `kg_reasoner` uses `owl-micro` plus
 purpose-written Jena rule files; both shapes have first-class
 support here.
 

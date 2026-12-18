@@ -41,7 +41,7 @@ Deferred to v0.3 (see [docs/ROADMAP.md](docs/ROADMAP.md)):
   needs rules_rdf v0.2).
 - `jena_fuseki` HTTP-server dev runner.
 - Port `Loader.java` + deterministic `Writer.java` from the
-  Aion `kg/java/` corpus as a public `:jena_io` java_library.
+  Gnomon `kg/java/` corpus as a public `:jena_io` java_library.
 - Severity-aware SHACL filtering (today `--severity` is accepted
   but coarsely interpreted).
 
@@ -107,7 +107,7 @@ The shared corpus-loading library (`kg.Loader`) ports to a public
 ## Sources of inspiration
 
 The patterns this repo will package as toolchains all already exist in
-production today, in the Aion RFC knowledge-graph Java tree
+production today, in the Gnomon RFC knowledge-graph Java tree
 (`~/Documents/rfcs/kg/java/`). See [`docs/SOURCES.md`](docs/SOURCES.md)
 for the per-file catalog of what gets ported and what each source
 teaches:

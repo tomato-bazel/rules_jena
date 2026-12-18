@@ -1,7 +1,7 @@
 # Source-of-truth patterns to port
 
 The Jena patterns `rules_jena` packages as toolchains all exist in
-production today, in the Aion RFC knowledge-graph tree at
+production today, in the Gnomon RFC knowledge-graph tree at
 `~/Documents/rfcs/kg/java/`. This file catalogs which files we extract
 and what each one teaches.
 
@@ -33,8 +33,8 @@ These exist in the kg/java/ tree but are corpus-specific, not generic
 Jena tooling — they belong in a downstream consumer, not in
 `rules_jena`:
 
-- `KgReport.java`, `CrossCutting.java` — Aion-specific reporting.
-- `AionPaths.java` — XDG/macOS/Windows config paths (not Jena).
+- `KgReport.java`, `CrossCutting.java` — Gnomon-specific reporting.
+- `GnomonPaths.java` — XDG/macOS/Windows config paths (not Jena).
 - `BuildSummary.java` — `SUMMARY.md` drift gate (not Jena).
 - Anything under `kg/java/edit/`, `kg/java/lint/`, `kg/java/metrics/`,
   `kg/java/research/` — corpus-specific CLIs. The reusable shapes
