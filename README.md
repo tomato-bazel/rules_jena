@@ -1,12 +1,13 @@
+<!-- Generated from //docs:README.md.tmpl. Edit that file, then: bazel run //docs:module_readme.write -->
 # rules_jena
 
-Apache Jena toolchain implementations for [`rules_rdf`](https://github.com/fastverk/rules_rdf) —
+Apache Jena toolchain implementations for [`rules_rdf`](https://github.com/tomato-bazel/rules_rdf) —
 SPARQL engine (ARQ), SHACL validator, Turtle/N-Triples serializers, OWL
 reasoner. Java tools built via `rules_java` + Maven (pinned through
 `rules_jvm_external`).
 
 `rules_jena` is the analog for `rules_rdf` that
-[`rules_openapi`](https://github.com/fastverk/rules_openapi) is for
+[`rules_openapi`](https://github.com/tomato-bazel/rules_openapi) is for
 `rules_jsonschema`: a concrete, language-specific implementation
 satisfying an abstract toolchain contract. The contract lives in
 `rules_rdf`; the binaries that fulfil it live here.
@@ -130,17 +131,17 @@ hand-rolled `JENA_DEPS` lists from downstream consumers.
 
 ## Install
 
-`.bazelrc`:
+Add the registry to `.bazelrc`. Bazel asks registries in order, so keep it first:
 
 ```
-common --registry=https://registry.fastverk.com/
+common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
 ```
 
-`MODULE.bazel`:
+Then in `MODULE.bazel`:
 
-```python
-bazel_dep(name = "rules_jena", version = "0.2.0")
+```starlark
+bazel_dep(name = "rules_jena", version = "0.3.2")
 ```
 
 `rules_rdf`, `rules_java`, and `rules_jvm_external` (the Maven

@@ -4,6 +4,15 @@ All notable changes to rules_jena. The format is loosely
 [Keep a Changelog](https://keepachangelog.com/) — version headers
 mirror the published bazel-registry entries.
 
+## 0.3.2 — TDB2 store
+
+- New `jena_tdb2` binary: loads RDF into a persistent on-disk TDB2 dataset and
+  queries it (`load` and `query`, with `--location`).
+- `jena_sparql` and `jena_tdb2` share one result writer, so they print the same
+  bytes. `CONSTRUCT` and `DESCRIBE` now honor the RDF output formats; before,
+  `CONSTRUCT` always wrote Turtle.
+- New `JENA_TDB2_DEPS` in `jena/defs.bzl`.
+
 ## 0.3.1 — `jena_schemagen` rule
 
 - New `jena_schemagen(name, dataset, package, classname, namespace, …)`

@@ -1,13 +1,4 @@
-load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
-load("@rules_jsonschema//util:write_source_files.bzl", "write_source_files")
-load("@stardoc//stardoc:stardoc.bzl", "stardoc")
-
-package(default_visibility = ["//visibility:public"])
-
-# Reference docs are stardoc-generated AND committed to source. The
-# diff_test gates assert the committed file matches what stardoc
-# produces from the .bzl docstrings; CI fails if someone changes a
-# rule without running `bazel run //docs:update`.
+load("@rules_readme//readme:module.bzl", "api_docs", "module_readme")
 
 _DOC_FILES = [
     ("defs", "//jena:defs.bzl", "//jena:defs"),
@@ -18,34 +9,23 @@ _DOC_FILES = [
     ("reasoner", "//jena:reasoner.bzl", "//jena:reasoner"),
 ]
 
-[
-    stardoc(
-        name = name + "_doc",
-        out = name + ".md.generated",
-        input = src,
-        # protobuf loads proto_support.bzl but does not list it in its own
-        # bzl_library, so stardoc has to be told about it.
-        deps = [
+# bazel run //docs:update writes these pages from the docstrings.
+api_docs(
+    name = "update",
+    # protobuf loads proto_support.bzl but does not list it in its own
+    # bzl_library, so stardoc has to be told about it.
+    docs = {
+        name + ".md": [
+            src,
             dep,
             "@rules_java//java/private:proto_support",
-        ],
-    )
-    for name, src, dep in _DOC_FILES
-]
-
-[
-    diff_test(
-        name = name + "_doc_up_to_date",
-        file1 = name + ".md",
-        file2 = ":" + name + "_doc",
-    )
-    for name, _, _ in _DOC_FILES
-]
-
-write_source_files(
-    name = "update",
-    files = {
-        name + ".md": ":" + name + "_doc"
-        for name, _, _ in _DOC_FILES
+        ]
+        for name, src, dep in _DOC_FILES
     },
+)
+
+# The README is generated: edit README.md.tmpl, then bazel run //docs:module_readme.write.
+module_readme(
+    name = "module_readme",
+    template = "README.md.tmpl",
 )
