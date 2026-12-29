@@ -99,3 +99,25 @@ A set of Jena rule files consumed by the rule-engine reasoner (Jena's RETE-based
 | <a id="JenaRuleSetInfo-files"></a>files |  depset[File]: .rule files in the set.    |
 
 
+<a id="JenaSchemagenInfo"></a>
+
+## JenaSchemagenInfo
+
+<pre>
+load("@rules_jena//jena:providers.bzl", "JenaSchemagenInfo")
+
+JenaSchemagenInfo(<a href="#JenaSchemagenInfo-java_src">java_src</a>, <a href="#JenaSchemagenInfo-package">package</a>, <a href="#JenaSchemagenInfo-classname">classname</a>, <a href="#JenaSchemagenInfo-namespace">namespace</a>)
+</pre>
+
+A Java vocabulary class generated from an RDF/OWL ontology by `jena.schemagen`. Carries the generated source file plus the package + classname so downstream codegen-of-codegen rules can name-import without re-deriving them.
+
+**FIELDS**
+
+| Name  | Description |
+| :------------- | :------------- |
+| <a id="JenaSchemagenInfo-java_src"></a>java_src |  File: the generated `<classname>.java`.    |
+| <a id="JenaSchemagenInfo-package"></a>package |  str: Java package (e.g. `dev.fastverk.agora.vocab`).    |
+| <a id="JenaSchemagenInfo-classname"></a>classname |  str: simple class name (e.g. `Schema`, `Prov`).    |
+| <a id="JenaSchemagenInfo-namespace"></a>namespace |  str: ontology namespace IRI the class enumerates.    |
+
+

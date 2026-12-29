@@ -38,5 +38,8 @@ jena_reasoner(
 # conformance test is what proves the toolchain is wired right.
 filegroup(
     name = "smoke",
-    srcs = [":world", ":rdfs"],
+    srcs = [
+        ":rdfs",
+        ":world",
+    ],
 )

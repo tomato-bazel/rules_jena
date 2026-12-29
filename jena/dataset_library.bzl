@@ -84,8 +84,9 @@ public final class {classname} {{
 """
 
 def jena_dataset_library(name, srcs, package, classname, in_format = "turtle", visibility = None):
-    """A java_library bundling `srcs` as classpath resources + a generated
-    `<package>.<classname>.load()` returning a Jena Model.
+    """A java_library bundling `srcs` as classpath resources.
+
+    Also generates `<package>.<classname>.load()`, which returns a Jena Model.
 
     Args:
       name: target name.

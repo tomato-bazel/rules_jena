@@ -194,3 +194,81 @@ A set of Jena rule files consumed by the rule-engine reasoner (Jena's RETE-based
 | <a id="JenaRuleSetInfo-files"></a>files |  depset[File]: .rule files in the set.    |
 
 
+<a id="JenaSchemagenInfo"></a>
+
+## JenaSchemagenInfo
+
+<pre>
+load("@rules_jena//jena:defs.bzl", "JenaSchemagenInfo")
+
+JenaSchemagenInfo(<a href="#JenaSchemagenInfo-java_src">java_src</a>, <a href="#JenaSchemagenInfo-package">package</a>, <a href="#JenaSchemagenInfo-classname">classname</a>, <a href="#JenaSchemagenInfo-namespace">namespace</a>)
+</pre>
+
+A Java vocabulary class generated from an RDF/OWL ontology by `jena.schemagen`. Carries the generated source file plus the package + classname so downstream codegen-of-codegen rules can name-import without re-deriving them.
+
+**FIELDS**
+
+| Name  | Description |
+| :------------- | :------------- |
+| <a id="JenaSchemagenInfo-java_src"></a>java_src |  File: the generated `<classname>.java`.    |
+| <a id="JenaSchemagenInfo-package"></a>package |  str: Java package (e.g. `dev.fastverk.agora.vocab`).    |
+| <a id="JenaSchemagenInfo-classname"></a>classname |  str: simple class name (e.g. `Schema`, `Prov`).    |
+| <a id="JenaSchemagenInfo-namespace"></a>namespace |  str: ontology namespace IRI the class enumerates.    |
+
+
+<a id="jena_dataset_library"></a>
+
+## jena_dataset_library
+
+<pre>
+load("@rules_jena//jena:defs.bzl", "jena_dataset_library")
+
+jena_dataset_library(<a href="#jena_dataset_library-name">name</a>, <a href="#jena_dataset_library-srcs">srcs</a>, <a href="#jena_dataset_library-package">package</a>, <a href="#jena_dataset_library-classname">classname</a>, <a href="#jena_dataset_library-in_format">in_format</a>, <a href="#jena_dataset_library-visibility">visibility</a>)
+</pre>
+
+A java_library bundling `srcs` as classpath resources.
+
+Also generates `<package>.<classname>.load()`, which returns a Jena Model.
+
+
+**PARAMETERS**
+
+
+| Name  | Description | Default Value |
+| :------------- | :------------- | :------------- |
+| <a id="jena_dataset_library-name"></a>name |  target name.   |  none |
+| <a id="jena_dataset_library-srcs"></a>srcs |  RDF files (in the calling package; unique basenames). Same files an rdf_dataset would be declared over.   |  none |
+| <a id="jena_dataset_library-package"></a>package |  Java package for the generated accessor.   |  none |
+| <a id="jena_dataset_library-classname"></a>classname |  Java class name for the generated accessor.   |  none |
+| <a id="jena_dataset_library-in_format"></a>in_format |  serialization of every src (turtle/ntriples/nquads/trig/ jsonld/rdfxml). One format per library.   |  `"turtle"` |
+| <a id="jena_dataset_library-visibility"></a>visibility |  forwarded to the java_library.   |  `None` |
+
+
+<a id="jena_schemagen"></a>
+
+## jena_schemagen
+
+<pre>
+load("@rules_jena//jena:defs.bzl", "jena_schemagen")
+
+jena_schemagen(<a href="#jena_schemagen-name">name</a>, <a href="#jena_schemagen-dataset">dataset</a>, <a href="#jena_schemagen-package">package</a>, <a href="#jena_schemagen-classname">classname</a>, <a href="#jena_schemagen-namespace">namespace</a>, <a href="#jena_schemagen-use_inference">use_inference</a>, <a href="#jena_schemagen-ontology_lang">ontology_lang</a>,
+               <a href="#jena_schemagen-visibility">visibility</a>)
+</pre>
+
+A `java_library` whose source is generated from `dataset` via Jena schemagen.
+
+**PARAMETERS**
+
+
+| Name  | Description | Default Value |
+| :------------- | :------------- | :------------- |
+| <a id="jena_schemagen-name"></a>name |  target name.   |  none |
+| <a id="jena_schemagen-dataset"></a>dataset |  a `jena_model` (or any rules_rdf `rdf_dataset`).   |  none |
+| <a id="jena_schemagen-package"></a>package |  Java package for the generated vocabulary class.   |  none |
+| <a id="jena_schemagen-classname"></a>classname |  Java class name (single token).   |  none |
+| <a id="jena_schemagen-namespace"></a>namespace |  ontology namespace IRI (e.g. `https://schema.org/`).   |  none |
+| <a id="jena_schemagen-use_inference"></a>use_inference |  apply RDFS reasoning before scanning (default True).   |  `True` |
+| <a id="jena_schemagen-ontology_lang"></a>ontology_lang |  `owl` (default), `rdfs`, or `daml`.   |  `"owl"` |
+| <a id="jena_schemagen-visibility"></a>visibility |  forwarded to the generated `java_library`.   |  `None` |
+
+

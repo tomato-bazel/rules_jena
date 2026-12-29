@@ -1,3 +1,7 @@
+# rules_rdf and rules_jsonschema are published here, not in the BCR.
+common --registry=https://registry.tbzl.dev/
+common --registry=https://bcr.bazel.build/
+
 # Pin to a remote-fetched JDK so builds don't depend on host
 # JAVA_HOME. Matches the production kg/java/ setup that ships in
 # Gnomon. Bump in lockstep with the jena_maven artifact set.
