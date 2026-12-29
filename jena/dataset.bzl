@@ -75,14 +75,20 @@ def _jena_dataset_impl(ctx):
 
     # Sort + dedupe by short_path so the flattened set order is
     # deterministic across consumers.
-    flat_files = sorted({f.short_path: f for f in flat_files}.values(),
-                        key = lambda f: f.short_path)
+    flat_files = sorted(
+        {f.short_path: f for f in flat_files}.values(),
+        key = lambda f: f.short_path,
+    )
     rdf_flat = depset(flat_files)
 
     return [
         DefaultInfo(files = rdf_flat),
         JenaDatasetInfo(default_graph = default_info, named_graphs = named),
-        RdfDatasetInfo(files = rdf_flat, in_format = flat_format or "turtle"),
+        RdfDatasetInfo(
+            files = rdf_flat,
+            transitive_files = rdf_flat,
+            in_format = flat_format or "turtle",
+        ),
     ]
 
 jena_dataset = rule(

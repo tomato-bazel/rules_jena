@@ -26,6 +26,7 @@ the test-shaped `rdf_reason`.
 """
 
 load(":dataset.bzl", _jena_dataset = "jena_dataset")
+load(":dataset_library.bzl", _jena_dataset_library = "jena_dataset_library")
 load(":model.bzl", _jena_model = "jena_model")
 load(
     ":providers.bzl",
@@ -33,15 +34,11 @@ load(
     _JenaModelInfo = "JenaModelInfo",
     _JenaReasonerInfo = "JenaReasonerInfo",
     _JenaRuleSetInfo = "JenaRuleSetInfo",
+    _JenaSchemagenInfo = "JenaSchemagenInfo",
 )
 load(":reasoner.bzl", _jena_reasoner = "jena_reasoner")
 load(":rules.bzl", _jena_rule_set = "jena_rule_set")
-load(":dataset_library.bzl", _jena_dataset_library = "jena_dataset_library")
 load(":schemagen.bzl", _jena_schemagen = "jena_schemagen")
-load(
-    ":providers.bzl",
-    _JenaSchemagenInfo = "JenaSchemagenInfo",
-)
 
 # Maven labels every Jena-using java_binary depends on. Five
 # entries — `jena-arq`, `-core`, `-base`, `-iri`, plus

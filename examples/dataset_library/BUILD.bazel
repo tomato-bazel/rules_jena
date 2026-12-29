@@ -6,8 +6,8 @@ load("@rules_jena//jena:defs.bzl", "jena_dataset_library")
 jena_dataset_library(
     name = "fixture",
     srcs = ["fixture.ttl"],
-    package = "example.dataset",
     classname = "Fixture",
+    package = "example.dataset",
 )
 
 # Loads it from the classpath and checks the triple count.

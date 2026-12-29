@@ -52,6 +52,7 @@ def _jena_model_impl(ctx):
         # base_iri; the abstract path drops that.
         RdfDatasetInfo(
             files = files,
+            transitive_files = files,
             in_format = ctx.attr.in_format,
         ),
     ]

@@ -23,7 +23,12 @@ _DOC_FILES = [
         name = name + "_doc",
         out = name + ".md.generated",
         input = src,
-        deps = [dep],
+        # protobuf loads proto_support.bzl but does not list it in its own
+        # bzl_library, so stardoc has to be told about it.
+        deps = [
+            dep,
+            "@rules_java//java/private:proto_support",
+        ],
     )
     for name, src, dep in _DOC_FILES
 ]
